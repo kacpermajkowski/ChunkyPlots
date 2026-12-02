@@ -1,6 +1,7 @@
 package pl.kacpermajkowski.ChunkyPlots.protections.redstone;
 
-import org.bukkit.block.Block;
+import java.util.UUID;
+
 import org.bukkit.block.Hopper;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -10,21 +11,18 @@ import org.bukkit.inventory.InventoryHolder;
 import pl.kacpermajkowski.ChunkyPlots.plot.Plot;
 import pl.kacpermajkowski.ChunkyPlots.plot.PlotManager;
 
-
-import java.util.UUID;
-
 public class HopperProtection implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onItemPickup(InventoryPickupItemEvent event) {
         InventoryHolder inventoryHolder = event.getInventory().getHolder();
-        if(!(inventoryHolder instanceof Hopper hopper)) return;
+        if (!(inventoryHolder instanceof Hopper hopper)) return;
 
         Plot hopperPlot = PlotManager.getInstance().getPlot(hopper.getChunk());
-        if(hopperPlot == null) return;
+        if (hopperPlot == null) return;
 
         UUID itemThrowerUUID = event.getItem().getThrower();
-        if(hopperPlot.isPlayerWhitelisted(itemThrowerUUID)) return;
-        if(hopperPlot.isPlayerOwner(itemThrowerUUID)) return;
+        if (hopperPlot.isPlayerWhitelisted(itemThrowerUUID)) return;
+        if (hopperPlot.isPlayerOwner(itemThrowerUUID)) return;
 
         event.setCancelled(true);
     }

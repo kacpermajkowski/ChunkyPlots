@@ -1,5 +1,8 @@
 package pl.kacpermajkowski.ChunkyPlots.protections.redstone;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.bukkit.Bukkit;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -12,9 +15,6 @@ import org.bukkit.event.block.BlockPistonRetractEvent;
 import pl.kacpermajkowski.ChunkyPlots.plot.Plot;
 import pl.kacpermajkowski.ChunkyPlots.plot.PlotManager;
 import pl.kacpermajkowski.ChunkyPlots.protections.ProtectionUtil;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class PistonProtection implements Listener {
 
@@ -56,8 +56,7 @@ public class PistonProtection implements Listener {
         List<Plot> plots = new ArrayList<>();
         for (Block b : blocks) {
             Plot plot = PlotManager.getInstance().getPlot(b.getChunk());
-            if (plot != null && !plots.contains(plot))
-                plots.add(plot);
+            if (plot != null && !plots.contains(plot)) plots.add(plot);
         }
         return plots;
     }
@@ -66,8 +65,7 @@ public class PistonProtection implements Listener {
         List<Plot> plots = new ArrayList<>();
         for (Block b : blocks) {
             Plot affectedPlot = PlotManager.getInstance().getPlot(b.getRelative(direction).getChunk());
-            if (affectedPlot != null && !plots.contains(affectedPlot))
-                plots.add(affectedPlot);
+            if (affectedPlot != null && !plots.contains(affectedPlot)) plots.add(affectedPlot);
         }
         return plots;
     }

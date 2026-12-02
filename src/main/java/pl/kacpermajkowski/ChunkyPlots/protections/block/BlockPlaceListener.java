@@ -1,6 +1,5 @@
 package pl.kacpermajkowski.ChunkyPlots.protections.block;
 
-import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -12,11 +11,11 @@ import pl.kacpermajkowski.ChunkyPlots.protections.ProtectionUtil;
 
 public class BlockPlaceListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
-    public void onBlockPlace(final BlockPlaceEvent event){
+    public void onBlockPlace(final BlockPlaceEvent event) {
         final Player player = event.getPlayer();
         final Plot eventPlot = PlotManager.getInstance().getPlot(event.getBlockPlaced());
 
-        if(ProtectionUtil.canPlayerAffect(player, eventPlot)) return;
+        if (ProtectionUtil.canPlayerAffect(player, eventPlot)) return;
         event.setCancelled(true);
     }
 }

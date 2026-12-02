@@ -11,12 +11,12 @@ import pl.kacpermajkowski.ChunkyPlots.plot.PlotManager;
 import pl.kacpermajkowski.ChunkyPlots.protections.ProtectionUtil;
 
 public class PlayerUnleashEntityProtection implements Listener {
-	@EventHandler(priority = EventPriority.HIGHEST)
-	public void onPlayerUnleashEntity(PlayerUnleashEntityEvent event){
-		final Location entityLocation = event.getEntity().getLocation();
-		final Player player = event.getPlayer();
-		final Plot eventPlot = PlotManager.getInstance().getPlot(entityLocation);
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onPlayerUnleashEntity(PlayerUnleashEntityEvent event) {
+        final Location entityLocation = event.getEntity().getLocation();
+        final Player player = event.getPlayer();
+        final Plot eventPlot = PlotManager.getInstance().getPlot(entityLocation);
 
-		event.setCancelled(!ProtectionUtil.canPlayerAffect(player, eventPlot));
-	}
+        event.setCancelled(!ProtectionUtil.canPlayerAffect(player, eventPlot));
+    }
 }

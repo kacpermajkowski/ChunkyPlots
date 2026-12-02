@@ -13,22 +13,22 @@ import pl.kacpermajkowski.ChunkyPlots.protections.ProtectionUtil;
 public class EntityDamageProtection implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST)
-    public void onEntityDamageByEntity(final EntityDamageByEntityEvent event){
+    public void onEntityDamageByEntity(final EntityDamageByEntityEvent event) {
         final Entity attacker = event.getDamager();
         final Entity victim = event.getEntity();
 
-        if(canEntityDamageEntity(attacker, victim)) return;
+        if (canEntityDamageEntity(attacker, victim)) return;
         event.setCancelled(true);
     }
 
     public boolean canEntityDamageEntity(Entity attacker, Entity victim) {
-        if(attacker instanceof Player player){
+        if (attacker instanceof Player player) {
             return canPlayerDamageEntity(player, victim);
-        } else if(attacker instanceof Projectile projectile){
+        } else if (attacker instanceof Projectile projectile) {
             return canProjectileDamageEntity(projectile, victim);
-        } else if(attacker instanceof TNTPrimed tntPrimed){
+        } else if (attacker instanceof TNTPrimed tntPrimed) {
             return canTntDamageEntity(tntPrimed, victim);
-        } else if(attacker instanceof LightningStrike lightning){
+        } else if (attacker instanceof LightningStrike lightning) {
             return canLightningDamageEntity(lightning, victim);
         }
 
@@ -36,10 +36,10 @@ public class EntityDamageProtection implements Listener {
     }
 
     public boolean canPlayerDamageEntity(Player player, Entity victim) {
-        if(victim instanceof Player){
+        if (victim instanceof Player) {
             return true;
         }
-        if(victim instanceof Monster monster && monster.getRemoveWhenFarAway()){
+        if (victim instanceof Monster monster && monster.getRemoveWhenFarAway()) {
             return true;
         }
         return ProtectionUtil.canPlayerAffect(player, victim);
@@ -47,9 +47,9 @@ public class EntityDamageProtection implements Listener {
 
     public boolean canProjectileDamageEntity(Projectile projectile, Entity victim) {
         ProjectileSource projectileSource = projectile.getShooter();
-        if(projectileSource instanceof LivingEntity livingEntity){
+        if (projectileSource instanceof LivingEntity livingEntity) {
             return canEntityDamageEntity(livingEntity, victim);
-        } else if(projectileSource instanceof BlockProjectileSource blockProjectileSource){
+        } else if (projectileSource instanceof BlockProjectileSource blockProjectileSource) {
             Block block = blockProjectileSource.getBlock();
             return ProtectionUtil.canBlockAffectEntity(block, victim);
         }
@@ -57,10 +57,9 @@ public class EntityDamageProtection implements Listener {
         return false;
     }
 
-
     public boolean canTntDamageEntity(TNTPrimed tntPrimed, Entity victim) {
         Entity source = tntPrimed.getSource();
-        if(source != null){
+        if (source != null) {
             return canEntityDamageEntity(source, victim);
         }
         return ProtectionUtil.canEntityAffect(tntPrimed, victim);
@@ -68,7 +67,7 @@ public class EntityDamageProtection implements Listener {
 
     public boolean canLightningDamageEntity(LightningStrike lightning, Entity victim) {
         Entity causingEntity = lightning.getCausingEntity();
-        if(causingEntity != null){
+        if (causingEntity != null) {
             return canEntityDamageEntity(causingEntity, victim);
         }
 

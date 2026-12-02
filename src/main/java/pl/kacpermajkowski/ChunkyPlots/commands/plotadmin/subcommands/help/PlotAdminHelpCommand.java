@@ -1,14 +1,12 @@
 package pl.kacpermajkowski.ChunkyPlots.commands.plotadmin.subcommands.help;
 
-import org.bukkit.command.CommandSender;
-import pl.kacpermajkowski.ChunkyPlots.commands.Subcommand;
-import pl.kacpermajkowski.ChunkyPlots.config.Config;
-import pl.kacpermajkowski.ChunkyPlots.config.lang.Message;
-import pl.kacpermajkowski.ChunkyPlots.messages.MessageBuilder;
-import pl.kacpermajkowski.ChunkyPlots.messages.TextUtil;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import org.bukkit.command.CommandSender;
+import pl.kacpermajkowski.ChunkyPlots.commands.Subcommand;
+import pl.kacpermajkowski.ChunkyPlots.config.lang.Message;
+import pl.kacpermajkowski.ChunkyPlots.messages.MessageBuilder;
 
 public class PlotAdminHelpCommand implements Subcommand {
     ArrayList<Subcommand> subcommands;
@@ -43,11 +41,14 @@ public class PlotAdminHelpCommand implements Subcommand {
         return List.of();
     }
 
-    public void sendHelpMessage(CommandSender sender){
-        if(subcommands != null) {
+    public void sendHelpMessage(CommandSender sender) {
+        if (subcommands != null) {
             new MessageBuilder(Message.WIDE_HEADER).noPrependedPrefix().sendChat(sender);
-            for(Subcommand s: subcommands){
-                new MessageBuilder(Message.HELP_COMMAND_ITEM).noPrependedPrefix().subcommand(s).sendChat(sender);
+            for (Subcommand s : subcommands) {
+                new MessageBuilder(Message.HELP_COMMAND_ITEM)
+                        .noPrependedPrefix()
+                        .subcommand(s)
+                        .sendChat(sender);
             }
             new MessageBuilder(Message.WIDE_HEADER).noPrependedPrefix().sendChat(sender);
         } else {

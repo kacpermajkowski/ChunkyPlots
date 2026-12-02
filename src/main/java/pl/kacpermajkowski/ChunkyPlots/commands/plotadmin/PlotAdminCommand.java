@@ -1,15 +1,15 @@
 package pl.kacpermajkowski.ChunkyPlots.commands.plotadmin;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 import org.bukkit.command.CommandSender;
 import pl.kacpermajkowski.ChunkyPlots.commands.Command;
 import pl.kacpermajkowski.ChunkyPlots.commands.Subcommand;
 import pl.kacpermajkowski.ChunkyPlots.commands.plotadmin.subcommands.block.PlotAdminBlockCommand;
 import pl.kacpermajkowski.ChunkyPlots.commands.plotadmin.subcommands.bypass.PlotAdminBypassCommand;
 import pl.kacpermajkowski.ChunkyPlots.commands.plotadmin.subcommands.help.PlotAdminHelpCommand;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
 public class PlotAdminCommand extends Command {
     private static PlotAdminCommand instance;
@@ -32,7 +32,7 @@ public class PlotAdminCommand extends Command {
     }
 
     public static PlotAdminCommand getInstance() {
-        if(instance == null) {
+        if (instance == null) {
             instance = new PlotAdminCommand();
         }
         return instance;

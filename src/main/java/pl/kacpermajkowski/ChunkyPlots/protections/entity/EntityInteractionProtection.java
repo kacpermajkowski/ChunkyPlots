@@ -12,13 +12,13 @@ import pl.kacpermajkowski.ChunkyPlots.plot.PlotManager;
 import pl.kacpermajkowski.ChunkyPlots.protections.ProtectionUtil;
 
 public class EntityInteractionProtection implements Listener {
-	@EventHandler(priority = EventPriority.HIGHEST)
-	public void onPlayerInteractAtEntity(PlayerInteractEntityEvent event){
-		Entity clickedEntity = event.getRightClicked();
-		Player player = event.getPlayer();
-		Location clickedEntityLocation = clickedEntity.getLocation();
-		Plot eventPlot = PlotManager.getInstance().getPlot(clickedEntityLocation);
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onPlayerInteractAtEntity(PlayerInteractEntityEvent event) {
+        Entity clickedEntity = event.getRightClicked();
+        Player player = event.getPlayer();
+        Location clickedEntityLocation = clickedEntity.getLocation();
+        Plot eventPlot = PlotManager.getInstance().getPlot(clickedEntityLocation);
 
-		event.setCancelled(!ProtectionUtil.canPlayerAffect(player, eventPlot));
-	}
+        event.setCancelled(!ProtectionUtil.canPlayerAffect(player, eventPlot));
+    }
 }

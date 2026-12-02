@@ -1,5 +1,9 @@
 package pl.kacpermajkowski.ChunkyPlots.protections.block.explosion;
 
+import static org.bukkit.event.EventPriority.HIGHEST;
+
+import java.util.ArrayList;
+import java.util.List;
 import org.bukkit.block.Block;
 import org.bukkit.entity.EnderCrystal;
 import org.bukkit.entity.EntityType;
@@ -10,22 +14,16 @@ import pl.kacpermajkowski.ChunkyPlots.plot.Plot;
 import pl.kacpermajkowski.ChunkyPlots.plot.PlotManager;
 import pl.kacpermajkowski.ChunkyPlots.protections.ProtectionUtil;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import static org.bukkit.event.EventPriority.HIGHEST;
-
 public class EnderCrystalProtection implements Listener {
     @EventHandler(priority = HIGHEST)
     public void onEnderCrystalExplosion(EntityExplodeEvent event) {
-        if(event.getEntity().getType() != EntityType.END_CRYSTAL) return;
+        if (event.getEntity().getType() != EntityType.END_CRYSTAL) return;
         event.setCancelled(false);
 
         List<Block> blockToSave = new ArrayList<>();
         EnderCrystal enderCrystal = (EnderCrystal) event.getEntity();
-        for(Block block : event.blockList())
-            if(!canEnderCrystalExplodeBlock(enderCrystal, block))
-                blockToSave.add(block);
+        for (Block block : event.blockList())
+            if (!canEnderCrystalExplodeBlock(enderCrystal, block)) blockToSave.add(block);
 
         event.blockList().removeAll(blockToSave);
     }

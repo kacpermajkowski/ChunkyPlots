@@ -1,20 +1,20 @@
 package pl.kacpermajkowski.ChunkyPlots.commands;
 
-import org.bukkit.command.CommandSender;
-
 import java.util.List;
 
-public interface Subcommand{
+import org.bukkit.command.CommandSender;
 
-	String getName();
+public interface Subcommand {
 
-	String getDescription();
+    String getName();
 
-	String getSyntax();
+    String getDescription();
 
-	String getPermission();
+    String getSyntax();
 
-	void execute(CommandSender sender, String[] args);
+    String getPermission();
 
-	List<String> getTabCompletion(CommandSender sender, String[] args);
+    void execute(CommandSender sender, String[] args);
+
+    List<String> getTabCompletion(CommandSender sender, String[] args);
 }

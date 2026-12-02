@@ -1,5 +1,7 @@
 package pl.kacpermajkowski.ChunkyPlots.messages;
 
+import java.util.Set;
+
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -7,11 +9,9 @@ import pl.kacpermajkowski.ChunkyPlots.commands.Subcommand;
 import pl.kacpermajkowski.ChunkyPlots.config.Config;
 import pl.kacpermajkowski.ChunkyPlots.config.MessageDisplayType;
 import pl.kacpermajkowski.ChunkyPlots.config.lang.Message;
-import pl.kacpermajkowski.ChunkyPlots.plot.group.Group;
 import pl.kacpermajkowski.ChunkyPlots.plot.Plot;
+import pl.kacpermajkowski.ChunkyPlots.plot.group.Group;
 import pl.kacpermajkowski.ChunkyPlots.user.User;
-
-import java.util.Set;
 
 public class MessageBuilder {
     private Message message;
@@ -28,9 +28,10 @@ public class MessageBuilder {
 
     private boolean prependPrefix = true;
 
-    public MessageBuilder(){
+    public MessageBuilder() {
         this.message = null;
     }
+
     public MessageBuilder(Message message) {
         this.message = message;
     }
@@ -46,36 +47,40 @@ public class MessageBuilder {
         this.worldName = plot.getWorldName();
         return this;
     }
-    public MessageBuilder plotID(String plotID){
+
+    public MessageBuilder plotID(String plotID) {
         this.plotID = plotID;
         return this;
     }
+
     public MessageBuilder plotOwnerName(String plotOwnerName) {
         this.plotOwnerName = plotOwnerName;
         return this;
     }
+
     public MessageBuilder world(String worldName) {
         this.worldName = worldName;
         return this;
     }
 
-
-    public MessageBuilder user(Player userPlayer){
+    public MessageBuilder user(Player userPlayer) {
         return username(userPlayer.getName());
     }
+
     public MessageBuilder user(User user) {
         return username(user.getName());
     }
+
     public MessageBuilder username(String username) {
         this.userName = username;
         return this;
     }
 
-
     public MessageBuilder group(Group group) {
         this.groupName = group.getName();
         return this;
     }
+
     public MessageBuilder groupName(String groupName) {
         this.groupName = groupName;
         return this;
@@ -92,9 +97,9 @@ public class MessageBuilder {
         return this;
     }
 
-    public String build(){
+    public String build() {
         String message = "";
-        if(Config.getInstance().isUsingMessagePrefix() && prependPrefix){
+        if (Config.getInstance().isUsingMessagePrefix() && prependPrefix) {
             message += "{prefix}{prefixSpacer}";
         }
 
@@ -120,21 +125,21 @@ public class MessageBuilder {
     }
 
     public void sendChat(CommandSender receiver) {
-        if(receiver == null){
+        if (receiver == null) {
             Bukkit.getLogger().warning("MessageBuilder.sendChat(): receiver is null");
             return;
         }
         receiver.sendMessage(build());
     }
 
-    public void sendChat(User user){
-        if(user == null){
+    public void sendChat(User user) {
+        if (user == null) {
             Bukkit.getLogger().warning("MessageBuilder.sendChat(): user is null");
             return;
         }
 
         Player receiver = user.getPlayer();
-        if(receiver == null){
+        if (receiver == null) {
             Bukkit.getLogger().warning("MessageBuilder.sendChat() called for a user that's not online.");
             return;
         }
@@ -152,18 +157,18 @@ public class MessageBuilder {
 
     public void sendAll(CommandSender receiver) {
         Set<MessageDisplayType> types = Config.getInstance().getMessageDisplayTypes();
-        if(!(receiver instanceof Player player)){
+        if (!(receiver instanceof Player player)) {
             sendChat(receiver);
             return;
         }
 
-        if(types.contains(MessageDisplayType.CHAT)){
+        if (types.contains(MessageDisplayType.CHAT)) {
             sendChat(receiver);
         }
-        if(types.contains(MessageDisplayType.ACTIONBAR)){
+        if (types.contains(MessageDisplayType.ACTIONBAR)) {
             sendActionBar(player);
         }
-        if(types.contains(MessageDisplayType.BOSSBAR)){
+        if (types.contains(MessageDisplayType.BOSSBAR)) {
             sendBossBar(player);
         }
     }

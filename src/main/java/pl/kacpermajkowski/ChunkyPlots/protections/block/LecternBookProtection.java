@@ -11,12 +11,12 @@ import pl.kacpermajkowski.ChunkyPlots.plot.PlotManager;
 import pl.kacpermajkowski.ChunkyPlots.protections.ProtectionUtil;
 
 public class LecternBookProtection implements Listener {
-	@EventHandler(priority = EventPriority.HIGHEST)
-	public void onPlayerTakeLecternBook(PlayerTakeLecternBookEvent event){
-		final Location lecternLocation = event.getLectern().getLocation();
-		final Player player = event.getPlayer();
-		final Plot eventPlot = PlotManager.getInstance().getPlot(lecternLocation.getChunk());
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onPlayerTakeLecternBook(PlayerTakeLecternBookEvent event) {
+        final Location lecternLocation = event.getLectern().getLocation();
+        final Player player = event.getPlayer();
+        final Plot eventPlot = PlotManager.getInstance().getPlot(lecternLocation.getChunk());
 
-		event.setCancelled(!ProtectionUtil.canPlayerAffect(player, eventPlot));
-	}
+        event.setCancelled(!ProtectionUtil.canPlayerAffect(player, eventPlot));
+    }
 }

@@ -1,5 +1,9 @@
 package pl.kacpermajkowski.ChunkyPlots.commands.plot;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 import org.bukkit.command.CommandSender;
 import pl.kacpermajkowski.ChunkyPlots.commands.Command;
 import pl.kacpermajkowski.ChunkyPlots.commands.Subcommand;
@@ -12,50 +16,44 @@ import pl.kacpermajkowski.ChunkyPlots.commands.plot.subcommands.list.PlotListCom
 import pl.kacpermajkowski.ChunkyPlots.commands.plot.subcommands.whitelist.PlotAddCommand;
 import pl.kacpermajkowski.ChunkyPlots.commands.plot.subcommands.whitelist.PlotRemoveCommand;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
 public class PlotCommand extends Command {
-	private static PlotCommand instance;
+    private static PlotCommand instance;
 
-	private final ArrayList<PlotSubcommand> subcommands;
-	private PlotCommand() {
-		instance = this;
+    private final ArrayList<PlotSubcommand> subcommands;
 
-		this.subcommands = new ArrayList<>();
-		PlotHelpCommand help = new PlotHelpCommand();
-		subcommands.add(help);
-		subcommands.add(new PlotDisposeCommand());
-		subcommands.add(new PlotDenyCommand());
-		subcommands.add(new PlotUndenyCommand());
-		subcommands.add(new PlotAddCommand());
-		subcommands.add(new PlotRemoveCommand());
-//		subcommands.add(new PlotFlagCommand());
-//		subcommands.add(new PlotGroupCommand());
-		subcommands.add(new PlotInfoCommand());
-//		subcommands.add(new PlotVisitCommand());
-		subcommands.add(new PlotListCommand());
-		help.setSubcommands(subcommands);
-	}
+    private PlotCommand() {
+        instance = this;
 
-	@Override
-	protected void execute(CommandSender sender, String[] args) {
-		getSubcommand("help").execute(sender, args);
-	}
+        this.subcommands = new ArrayList<>();
+        PlotHelpCommand help = new PlotHelpCommand();
+        subcommands.add(help);
+        subcommands.add(new PlotDisposeCommand());
+        subcommands.add(new PlotDenyCommand());
+        subcommands.add(new PlotUndenyCommand());
+        subcommands.add(new PlotAddCommand());
+        subcommands.add(new PlotRemoveCommand());
+        subcommands.add(new PlotInfoCommand());
+        subcommands.add(new PlotListCommand());
+        help.setSubcommands(subcommands);
+    }
 
-	protected List<Subcommand> getSubcommands() {
-		return Collections.unmodifiableList(subcommands);
-	}
+    @Override
+    protected void execute(CommandSender sender, String[] args) {
+        getSubcommand("help").execute(sender, args);
+    }
 
-	public static Subcommand getHelpSubcommand() {
-		return instance.getSubcommand("help");
-	}
+    protected List<Subcommand> getSubcommands() {
+        return Collections.unmodifiableList(subcommands);
+    }
 
-	public static PlotCommand getInstance() {
-		if(instance == null) {
-			instance = new PlotCommand();
-		}
-		return instance;
-	}
+    public static Subcommand getHelpSubcommand() {
+        return instance.getSubcommand("help");
+    }
+
+    public static PlotCommand getInstance() {
+        if (instance == null) {
+            instance = new PlotCommand();
+        }
+        return instance;
+    }
 }

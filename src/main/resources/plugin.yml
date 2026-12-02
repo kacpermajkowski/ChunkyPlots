@@ -1,14 +1,14 @@
 main: pl.kacpermajkowski.ChunkyPlots.ChunkyPlots
 name: ChunkyPlots
-version: ${project.version}
+version: ${version}
 author: Kacper Majkowski
 api-version: '26.2'
 commands:
   plot:
     description: This command allows to commit basic operation on your own plots
     permission: chunkyplots.plot
-    aliases: [p, dzialka, d]
+    aliases: [ p, dzialka, d ]
   plotadmin:
     description: This command allows to commit basic operation on others plots and use some additional admin functions
     permission: chunkyplots.plotadmin
-    aliases: [pa, plota, padmin, da, dzialkaadmin, dzialkiadmin, dzialkia]
+    aliases: [ pa, plota, padmin, da, dzialkaadmin, dzialkiadmin, dzialkia ]

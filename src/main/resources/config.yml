@@ -12,7 +12,7 @@ prefix-spacer: " &8&l» &7"
 # ACTIONBAR - message will pop up as small text above the hotbar
 # BOSSBAR - message will show up at the top as dragon's HP bar
 # Write out all the options you want active, comma-separated within the braces
-interaction-message-display: [ACTIONBAR]
+interaction-message-display: [ ACTIONBAR ]
 
 plot-item:
   material: "NOTE_BLOCK"

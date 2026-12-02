@@ -1,6 +1,5 @@
 package pl.kacpermajkowski.ChunkyPlots.protections.redstone;
 
-import org.bukkit.Bukkit;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -13,131 +12,132 @@ import pl.kacpermajkowski.ChunkyPlots.plot.PlotManager;
 import pl.kacpermajkowski.ChunkyPlots.protections.ProtectionUtil;
 
 public class ShriekerProtection implements Listener {
-    //TODO: Add a way to disable it in config cuz its prolly a resource hog
+    // TODO: Add a way to disable it in config cuz its prolly a resource hog
 
     Block lastBlock = null;
+
     @EventHandler(priority = EventPriority.MONITOR)
-    public void BellResonateEvent(BellResonateEvent event) {
+    public void bellResonateEvent(BellResonateEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void BellRingEvent(BellRingEvent event) {
+    public void bellRingEvent(BellRingEvent event) {
         registerBlockEvent(event);
     }
 
-//    @EventHandler(priority = EventPriority.MONITOR)
-//    public void BlockBrushEvent(BlockBrushEvent event) {
-//        registerBlockEvent(event);
-//    }
+    //    @EventHandler(priority = EventPriority.MONITOR)
+    //    public void BlockBrushEvent(BlockBrushEvent event) {
+    //        registerBlockEvent(event);
+    //    }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void BlockBurnEvent(BlockBurnEvent event) {
-        registerBlockEvent(event);
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void BlockDamageAbortEvent(BlockDamageAbortEvent event) {
+    public void blockBurnEvent(BlockBurnEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void BlockDamageEvent(BlockDamageEvent event) {
+    public void blockDamageAbortEvent(BlockDamageAbortEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void BlockDispenseEvent(BlockDispenseEvent event) {
-        registerBlockEvent(event);
-    }
-
-//    @EventHandler(priority = EventPriority.MONITOR)
-//    public void BlockDispenseLootEvent(BlockDispenseLootEvent event) {
-//        registerBlockEvent(event);
-//    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void BlockDropItemEvent(BlockDropItemEvent event) {
+    public void blockDamageEvent(BlockDamageEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void BlockExplodeEvent(BlockExplodeEvent event) {
+    public void blockDispenseEvent(BlockDispenseEvent event) {
+        registerBlockEvent(event);
+    }
+
+    //    @EventHandler(priority = EventPriority.MONITOR)
+    //    public void BlockDispenseLootEvent(BlockDispenseLootEvent event) {
+    //        registerBlockEvent(event);
+    //    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void blockDropItemEvent(BlockDropItemEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void BlockFadeEvent(BlockFadeEvent event) {
+    public void blockExplodeEvent(BlockExplodeEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void BlockFertilizeEvent(BlockFertilizeEvent event) {
+    public void blockFadeEvent(BlockFadeEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void BlockIgniteEvent(BlockIgniteEvent event) {
+    public void blockFertilizeEvent(BlockFertilizeEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void BlockPhysicsEvent(BlockPhysicsEvent event) {
+    public void blockIgniteEvent(BlockIgniteEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void BlockPistonExtendEvent(org.bukkit.event.block.BlockPistonExtendEvent event) {
+    public void blockPhysicsEvent(BlockPhysicsEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void BlockPistonRetractEvent(org.bukkit.event.block.BlockPistonRetractEvent event) {
+    public void blockPistonExtendEvent(org.bukkit.event.block.BlockPistonExtendEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void BlockPlaceEvent(BlockPlaceEvent event) {
+    public void blockPistonRetractEvent(org.bukkit.event.block.BlockPistonRetractEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void BlockShearEntityEvent(BlockShearEntityEvent event) {
+    public void blockPlaceEvent(BlockPlaceEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void CauldronLevelChangeEvent(CauldronLevelChangeEvent event) {
+    public void blockShearEntityEvent(BlockShearEntityEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void FluidLevelChangeEvent(FluidLevelChangeEvent event) {
+    public void cauldronLevelChangeEvent(CauldronLevelChangeEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void LeavesDecayEvent(LeavesDecayEvent event) {
+    public void fluidLevelChangeEvent(FluidLevelChangeEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void NotePlayEvent(NotePlayEvent event) {
+    public void leavesDecayEvent(LeavesDecayEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void SculkBloomEvent(SculkBloomEvent event) {
+    public void notePlayEvent(NotePlayEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void SpongeAbsorbEvent(SpongeAbsorbEvent event) {
+    public void sculkBloomEvent(SculkBloomEvent event) {
         registerBlockEvent(event);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void TNTPrimeEvent(TNTPrimeEvent event) {
+    public void spongeAbsorbEvent(SpongeAbsorbEvent event) {
+        registerBlockEvent(event);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void tntPrimeEvent(TNTPrimeEvent event) {
         registerBlockEvent(event);
     }
 
@@ -148,16 +148,16 @@ public class ShriekerProtection implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onVibrationSpawn(BlockReceiveGameEvent event) {
         Plot destPlot = PlotManager.getInstance().getPlot(event.getBlock());
-        if(destPlot == null) return;
+        if (destPlot == null) return;
 
         Entity entity = event.getEntity();
-        if(entity instanceof Player player) {
-            if(ProtectionUtil.canPlayerAffect(player, destPlot)) return;
+        if (entity instanceof Player player) {
+            if (ProtectionUtil.canPlayerAffect(player, destPlot)) return;
         } else if (entity != null) {
             Plot entityPlot = PlotManager.getInstance().getPlot(entity);
-            if(entityPlot != null && entityPlot.hasTheSameOwnerAs(destPlot)) return;
+            if (entityPlot != null && entityPlot.hasTheSameOwnerAs(destPlot)) return;
         } else if (lastBlock != null) {
-            if(ProtectionUtil.canBlockAffect(lastBlock, destPlot)) return;
+            if (ProtectionUtil.canBlockAffect(lastBlock, destPlot)) return;
         }
 
         event.setCancelled(true);

@@ -12,7 +12,7 @@ import pl.kacpermajkowski.ChunkyPlots.protections.ProtectionUtil;
 
 public class PlayerShearEntityProtection implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
-    public void onPlayerShearEntity(final PlayerShearEntityEvent event){
+    public void onPlayerShearEntity(final PlayerShearEntityEvent event) {
         final Location entityLocation = event.getEntity().getLocation();
         final Player player = event.getPlayer();
         final Plot eventPlot = PlotManager.getInstance().getPlot(entityLocation.getChunk());

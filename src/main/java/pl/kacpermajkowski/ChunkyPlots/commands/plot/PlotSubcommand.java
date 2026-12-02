@@ -1,12 +1,12 @@
 package pl.kacpermajkowski.ChunkyPlots.commands.plot;
 
+import java.util.List;
+
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import pl.kacpermajkowski.ChunkyPlots.commands.Subcommand;
 import pl.kacpermajkowski.ChunkyPlots.config.lang.Message;
 import pl.kacpermajkowski.ChunkyPlots.messages.MessageBuilder;
-
-import java.util.List;
 
 public interface PlotSubcommand extends Subcommand {
     @Override
@@ -19,7 +19,7 @@ public interface PlotSubcommand extends Subcommand {
     }
 
     @Override
-    default List<String> getTabCompletion(CommandSender sender, String[] args){
+    default List<String> getTabCompletion(CommandSender sender, String[] args) {
         if (sender instanceof Player) {
             return getTabCompletion((Player) sender, args);
         } else {
@@ -28,5 +28,6 @@ public interface PlotSubcommand extends Subcommand {
     }
 
     List<String> getTabCompletion(Player player, String[] args);
+
     void execute(Player player, String[] args);
 }

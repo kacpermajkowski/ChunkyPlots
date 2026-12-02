@@ -1,6 +1,10 @@
 package pl.kacpermajkowski.ChunkyPlots.protections.entity;
 
 import io.papermc.paper.event.entity.EntityMoveEvent;
+
+import java.util.Objects;
+import java.util.Optional;
+
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
@@ -15,9 +19,6 @@ import pl.kacpermajkowski.ChunkyPlots.plot.Plot;
 import pl.kacpermajkowski.ChunkyPlots.plot.PlotManager;
 import pl.kacpermajkowski.ChunkyPlots.protections.ProtectionUtil;
 
-import java.util.Objects;
-import java.util.Optional;
-
 public class EntityRunawayProtection implements Listener {
     private static final java.lang.reflect.Field GOAL_SELECTOR_FIELD;
     private static final java.lang.reflect.Field TEMPT_GOAL_PLAYER;
@@ -29,7 +30,8 @@ public class EntityRunawayProtection implements Listener {
             GOAL_SELECTOR_FIELD.setAccessible(true);
 
             // 2. TemptGoal Player Reflection
-            TEMPT_GOAL_PLAYER = net.minecraft.world.entity.ai.goal.TemptGoal.class.getDeclaredField("player");
+            TEMPT_GOAL_PLAYER =
+                    net.minecraft.world.entity.ai.goal.TemptGoal.class.getDeclaredField("player");
             TEMPT_GOAL_PLAYER.setAccessible(true);
 
         } catch (NoSuchFieldException e) {
@@ -86,7 +88,8 @@ public class EntityRunawayProtection implements Listener {
         // 2. Extract the GoalSelector via Reflection
         net.minecraft.world.entity.ai.goal.GoalSelector goalSelector;
         try {
-            goalSelector = (net.minecraft.world.entity.ai.goal.GoalSelector) GOAL_SELECTOR_FIELD.get(animal);
+            goalSelector =
+                    (net.minecraft.world.entity.ai.goal.GoalSelector) GOAL_SELECTOR_FIELD.get(animal);
         } catch (IllegalAccessException e) {
             return null;
         }
@@ -116,8 +119,8 @@ public class EntityRunawayProtection implements Listener {
     }
 
     private boolean isNmsMobDespawnable(Mob nms) {
-        return !nms.persistenceRequired &&
-                !nms.requiresCustomPersistence() &&
-                !nms.getType().getCategory().isPersistent();
+        return !nms.persistenceRequired
+                && !nms.requiresCustomPersistence()
+                && !nms.getType().getCategory().isPersistent();
     }
 }

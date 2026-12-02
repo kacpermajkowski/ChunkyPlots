@@ -1,5 +1,8 @@
 package pl.kacpermajkowski.ChunkyPlots.protections.block.explosion;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.bukkit.block.Block;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.minecart.ExplosiveMinecart;
@@ -10,20 +13,16 @@ import org.bukkit.event.entity.EntityExplodeEvent;
 import pl.kacpermajkowski.ChunkyPlots.plot.Plot;
 import pl.kacpermajkowski.ChunkyPlots.plot.PlotManager;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class TNTMinecartProtection implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onExplosiveMinecartExplode(EntityExplodeEvent event) {
-        if(event.getEntity().getType() != EntityType.TNT_MINECART) return;
+        if (event.getEntity().getType() != EntityType.TNT_MINECART) return;
         event.setCancelled(false);
 
         List<Block> blockToSave = new ArrayList<>();
         ExplosiveMinecart tntCart = (ExplosiveMinecart) event.getEntity();
-        for(Block block : event.blockList())
-            if(!canTNTCartExplodeBlock(tntCart, block))
-                blockToSave.add(block);
+        for (Block block : event.blockList())
+            if (!canTNTCartExplodeBlock(tntCart, block)) blockToSave.add(block);
 
         event.blockList().removeAll(blockToSave);
     }
@@ -32,6 +31,7 @@ public class TNTMinecartProtection implements Listener {
         // ExplodingMinecart explosion source is hard to narrow so its left unfinished for now
         Plot blockPlot = PlotManager.getInstance().getPlot(block.getChunk());
         return blockPlot == null;
-        //TODO: Possibly allow tnt minecart to explode when it's ignited by an activation rail on a plot it's trying to explode
+        // TODO: Possibly allow tnt minecart to explode when it's ignited by an activation rail on a
+        // plot it's trying to explode
     }
 }

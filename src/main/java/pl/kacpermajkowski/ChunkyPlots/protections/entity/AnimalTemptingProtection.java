@@ -11,19 +11,19 @@ import pl.kacpermajkowski.ChunkyPlots.protections.ProtectionUtil;
 
 public class AnimalTemptingProtection implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
-    public void onAnimalMove(EntityTargetEvent event){
-        if(event.getReason() != EntityTargetEvent.TargetReason.TEMPT){
+    public void onAnimalMove(EntityTargetEvent event) {
+        if (event.getReason() != EntityTargetEvent.TargetReason.TEMPT) {
             return;
         }
-        if(!(event.getTarget() instanceof Player player)){
+        if (!(event.getTarget() instanceof Player player)) {
             return;
         }
 
         Plot plot = PlotManager.getInstance().getPlot(event.getEntity());
-        if(plot == null){
+        if (plot == null) {
             return;
         }
-        if(ProtectionUtil.canPlayerAffect(player,plot)){
+        if (ProtectionUtil.canPlayerAffect(player, plot)) {
             return;
         }
 

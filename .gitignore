@@ -2,4 +2,45 @@
 .idea
 /.idea/
 ChunkyPlots.iml
-deploy.properties
+
+
+# Gradle
+.gradle/
+build/
+
+# Gradle wrapper (keep these!)
+# gradlew
+# gradlew.bat
+# gradle/wrapper/gradle-wrapper.jar
+# gradle/wrapper/gradle-wrapper.properties
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.*
+
+# Temporary files
+*.tmp
+*.bak
+
+# "run-server" development server files
+run/

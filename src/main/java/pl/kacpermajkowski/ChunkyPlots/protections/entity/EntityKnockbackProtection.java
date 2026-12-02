@@ -16,24 +16,21 @@ import pl.kacpermajkowski.ChunkyPlots.protections.ProtectionUtil;
 
 public class EntityKnockbackProtection implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
-    public void onEntityKnockback(EntityKnockbackByEntityEvent event){
+    public void onEntityKnockback(EntityKnockbackByEntityEvent event) {
         Entity affectedEntity = event.getEntity();
         Plot affectedPlot = PlotManager.getInstance().getPlot(affectedEntity.getLocation());
-        if(affectedPlot == null) return;
+        if (affectedPlot == null) return;
 
         Entity sourceEntity = event.getSourceEntity();
-        if(sourceEntity instanceof Player player){
-            if(!ProtectionUtil.canPlayerAffect(player, affectedPlot))
-                event.setCancelled(true);
-        } else if (sourceEntity instanceof WindCharge windCharge){
+        if (sourceEntity instanceof Player player) {
+            if (!ProtectionUtil.canPlayerAffect(player, affectedPlot)) event.setCancelled(true);
+        } else if (sourceEntity instanceof WindCharge windCharge) {
             ProjectileSource shooter = windCharge.getShooter();
-            if(shooter instanceof Player player){
-                if(!ProtectionUtil.canPlayerAffect(player, affectedPlot))
-                    event.setCancelled(true);
-            } else if(shooter instanceof BlockProjectileSource bps){
+            if (shooter instanceof Player player) {
+                if (!ProtectionUtil.canPlayerAffect(player, affectedPlot)) event.setCancelled(true);
+            } else if (shooter instanceof BlockProjectileSource bps) {
                 Block block = bps.getBlock();
-                if(!ProtectionUtil.canBlockAffect(block, affectedPlot))
-                    event.setCancelled(true);
+                if (!ProtectionUtil.canBlockAffect(block, affectedPlot)) event.setCancelled(true);
             }
         }
     }

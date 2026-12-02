@@ -12,7 +12,7 @@ import pl.kacpermajkowski.ChunkyPlots.protections.ProtectionUtil;
 
 public class PlayerLeashEntityProtection implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
-    public void onPlayerLeashEntity(final PlayerLeashEntityEvent event){
+    public void onPlayerLeashEntity(final PlayerLeashEntityEvent event) {
         final Location entityLocation = event.getEntity().getLocation();
         final Player player = event.getPlayer();
         final Plot eventPlot = PlotManager.getInstance().getPlot(entityLocation);

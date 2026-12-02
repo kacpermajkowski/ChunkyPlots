@@ -1,18 +1,18 @@
 package pl.kacpermajkowski.ChunkyPlots.commands.plot.subcommands.whitelist;
 
-import org.bukkit.Bukkit;
-import org.bukkit.OfflinePlayer;
-import org.bukkit.entity.Player;
-import pl.kacpermajkowski.ChunkyPlots.plot.Plot;
-import pl.kacpermajkowski.ChunkyPlots.commands.plot.PlotSubcommand;
-import pl.kacpermajkowski.ChunkyPlots.config.lang.Message;
-import pl.kacpermajkowski.ChunkyPlots.messages.MessageBuilder;
-import pl.kacpermajkowski.ChunkyPlots.plot.PlotManager;
-import pl.kacpermajkowski.ChunkyPlots.utils.PlayerUtil;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+
+import org.bukkit.Bukkit;
+import org.bukkit.OfflinePlayer;
+import org.bukkit.entity.Player;
+import pl.kacpermajkowski.ChunkyPlots.commands.plot.PlotSubcommand;
+import pl.kacpermajkowski.ChunkyPlots.config.lang.Message;
+import pl.kacpermajkowski.ChunkyPlots.messages.MessageBuilder;
+import pl.kacpermajkowski.ChunkyPlots.plot.Plot;
+import pl.kacpermajkowski.ChunkyPlots.plot.PlotManager;
+import pl.kacpermajkowski.ChunkyPlots.utils.PlayerUtil;
 
 public class PlotRemoveCommand implements PlotSubcommand {
     @Override
@@ -39,17 +39,17 @@ public class PlotRemoveCommand implements PlotSubcommand {
     public void execute(Player playerOwner, String[] args) {
         MessageBuilder messageBuilder = new MessageBuilder().subcommand(this);
 
-        if(args.length != 1) {
+        if (args.length != 1) {
             messageBuilder.message(Message.COMMAND_USAGE).sendChat(playerOwner);
             return;
         }
 
         Plot plot = PlotManager.getInstance().getPlot(playerOwner.getLocation());
-        if(plot == null) {
+        if (plot == null) {
             messageBuilder.message(Message.NULL_PLOT).sendChat(playerOwner);
             return;
         }
-        if(!plot.isPlayerOwner(playerOwner)){
+        if (!plot.isPlayerOwner(playerOwner)) {
             messageBuilder.message(Message.NOT_OWNER).sendChat(playerOwner);
             return;
         }
@@ -63,13 +63,16 @@ public class PlotRemoveCommand implements PlotSubcommand {
             messageBuilder.message(Message.ERROR_UNSPECIFIED).sendChat(playerOwner);
             return;
         }
-        if(playerToUnwhitelist == null) {
+        if (playerToUnwhitelist == null) {
             messageBuilder.message(Message.NULL_USER).sendChat(playerOwner);
             return;
         }
 
-        if(!plot.isPlayerWhitelisted(playerToUnwhitelist)) {
-            messageBuilder.message(Message.PLAYER_IS_NOT_WHITELISTED).username(nameToUnwhitelist).sendChat(playerOwner);
+        if (!plot.isPlayerWhitelisted(playerToUnwhitelist)) {
+            messageBuilder
+                    .message(Message.PLAYER_IS_NOT_WHITELISTED)
+                    .username(nameToUnwhitelist)
+                    .sendChat(playerOwner);
             return;
         }
 
@@ -77,16 +80,14 @@ public class PlotRemoveCommand implements PlotSubcommand {
         messageBuilder.message(Message.REMOVED_MEMBER_FROM_PLOT).sendChat(playerOwner);
     }
 
-
-
     @Override
     public List<String> getTabCompletion(Player player, String[] args) {
         Plot plot = PlotManager.getInstance().getPlot(player.getLocation());
-        if(args.length == 1) {
-            if(plot != null) {
-                if(plot.isPlayerOwner(player)){
+        if (args.length == 1) {
+            if (plot != null) {
+                if (plot.isPlayerOwner(player)) {
                     List<String> completions = new ArrayList<>();
-                    for(UUID playerUUID : plot.getWhitelist()){
+                    for (UUID playerUUID : plot.getWhitelist()) {
                         completions.add(Bukkit.getOfflinePlayer(playerUUID).getName());
                     }
                     return completions;

@@ -17,7 +17,7 @@ public class VehicleSpamProtection implements Listener {
         Plot plot = PlotManager.getInstance().getPlot(event.getVehicle());
         if (plot == null) return;
 
-        if(!(event.getExited() instanceof Player player)) return;
+        if (!(event.getExited() instanceof Player player)) return;
         else if (ProtectionUtil.canPlayerAffect(player, plot)) return;
 
         event.getVehicle().remove();
@@ -29,31 +29,32 @@ public class VehicleSpamProtection implements Listener {
         if (destination == null) return;
 
         boolean isAllowed;
-        Plot source =  PlotManager.getInstance().getPlot(event.getFrom());
-        if (source == null){
+        Plot source = PlotManager.getInstance().getPlot(event.getFrom());
+        if (source == null) {
             isAllowed = handleVehicleEnteringPlot(event, destination);
         } else {
             isAllowed = handleVehicleSwitchingPlots(event, source, destination);
         }
 
-        if(isAllowed){
+        if (isAllowed) {
             return;
         }
 
         event.getVehicle().remove();
     }
 
-    private boolean handleVehicleSwitchingPlots(VehicleMoveEvent event, Plot source, Plot destination) {
-        if(ProtectionUtil.canPlotAffectPlot(source, destination)){
+    private boolean handleVehicleSwitchingPlots(
+            VehicleMoveEvent event, Plot source, Plot destination) {
+        if (ProtectionUtil.canPlotAffectPlot(source, destination)) {
             return true;
         } else return handleVehicleEnteringPlot(event, destination);
     }
 
     private boolean handleVehicleEnteringPlot(VehicleMoveEvent event, Plot destination) {
         boolean result = false;
-        for(Entity passenger: event.getVehicle().getPassengers()){
-            if(passenger instanceof Player player){
-                if(ProtectionUtil.canPlayerAffect(player, destination)) {
+        for (Entity passenger : event.getVehicle().getPassengers()) {
+            if (passenger instanceof Player player) {
+                if (ProtectionUtil.canPlayerAffect(player, destination)) {
                     result = true;
                 }
             }
