@@ -10,12 +10,16 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.util.Vector;
+import pl.kacpermajkowski.ChunkyPlots.base.ChunkPos;
 import pl.kacpermajkowski.ChunkyPlots.config.lang.Message;
 import pl.kacpermajkowski.ChunkyPlots.messages.MessageBuilder;
 import pl.kacpermajkowski.ChunkyPlots.plot.Plot;
 import pl.kacpermajkowski.ChunkyPlots.plot.PlotManager;
 
+import java.awt.geom.Point2D;
+
 public class PlayerEntryProtection implements Listener {
+
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onPlayerMove(PlayerMoveEvent event) {
         Player player = event.getPlayer();
@@ -23,27 +27,36 @@ public class PlayerEntryProtection implements Listener {
 
         Plot toPlot = PlotManager.getInstance().getPlot(event.getTo());
         if (toPlot == null) return;
-
         if (!toPlot.isPlayerBlacklisted(player)) return;
 
-        Chunk fromChunk = event.getFrom().getChunk();
-        Chunk toChunk = event.getTo().getChunk();
-        int zDirection = fromChunk.getZ() - toChunk.getZ();
-        int xDirection = fromChunk.getX() - toChunk.getX();
+        ChunkPos from = ChunkPos.fromLocation(event.getFrom());
+        ChunkPos to = ChunkPos.fromLocation(event.getTo());
 
-        if (zDirection == 0 && xDirection == 0) {
-            Location closestBorderPoint = getSafeBorderPoint(player, toChunk);
-            closestBorderPoint.setYaw(event.getTo().getYaw());
-            closestBorderPoint.setPitch(event.getTo().getPitch());
-
-            player.teleport(closestBorderPoint);
-        } else {
-            Vector pushVector =
-                    new Vector(xDirection, event.getTo().getDirection().getY() + 0.2, zDirection);
-            player.setVelocity(pushVector);
-            new MessageBuilder(Message.CANNOT_ENTER_PLOT)
-                    .username(toPlot.getOwnerName())
-                    .sendChat(player);
+        if(from.equals(to)){
+            Location loc = findClosestPointOutsideChunk(to, event.getTo());
         }
+
+
+
+
+
+        new MessageBuilder(Message.CANNOT_ENTER_PLOT)
+                .username(toPlot.getOwnerName())
+                .sendChat(player);
     }
+
+    private Location findClosestPointOutsideChunk(ChunkPos chunk, Location pos) {
+        Point2D center = new Point2D.Double(
+                chunk.x() * 16 + 8,
+                chunk.z() * 16 + 8
+        );
+        Point2D offset = new Point2D.Double(
+                pos.getX() - center.getX(),
+                pos.getZ() - center.getY()
+        );
+
+
+
+    }
+
 }
